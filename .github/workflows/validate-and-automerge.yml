@@ -1,0 +1,148 @@
+name: Validate & Auto-Merge Awesome PR
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  validate-and-merge:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      REPO: ${{ github.repository }}
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+    steps:
+      - name: Validate PR diff and route merge
+        id: check
+        run: |
+          python3 - << 'PYEOF'
+          import json, os, re, subprocess, sys, urllib.request, urllib.error, urllib.parse
+
+          repo = os.environ["REPO"]
+          pr_num = os.environ["PR_NUMBER"]
+          author = os.environ["PR_AUTHOR"]
+
+          raw = subprocess.check_output(
+              ["gh", "api", f"repos/{repo}/pulls/{pr_num}/files"], text=True
+          )
+          files = json.loads(raw)
+
+          errors = []
+          if len(files) != 1 or files[0].get("filename") != "README.md" or files[0].get("status") != "modified":
+              errors.append("Only modifications to `README.md` are allowed in submission PRs.")
+          else:
+              f = files[0]
+              deletions = int(f.get("deletions", 0))
+              additions = int(f.get("additions", 0))
+              if deletions > 0:
+                  errors.append(f"Submission PRs must not delete or modify existing lines (found {deletions} deletion(s)).")
+              if additions < 1 or additions > 3:
+                  errors.append(f"Please submit one extension per PR (expected 1–3 added lines, found {additions}).")
+
+              patch = f.get("patch", "")
+              added_lines = [
+                  line[1:] for line in patch.splitlines()
+                  if line.startswith("+") and not line.startswith("+++") and line[1:].strip()
+              ]
+              if not added_lines:
+                  errors.append("No non-empty lines added to `README.md`.")
+
+              entry_re = re.compile(r"^- \*\*\[[^\]]{2,80}\]\(https://[^)\s]+\)\*\* - .{15,350}$")
+              banned_hosts = {"bit.ly", "tinyurl.com", "t.co", "goo.gl", "rb.gy", "shorturl.at", "cutt.ly", "ow.ly"}
+              trusted_hosts = {
+                  "apps.apple.com",
+                  "github.com",
+                  "gitlab.com",
+                  "codeberg.org",
+              }
+
+              urls = []
+              for line in added_lines:
+                  if re.search(r"<(script|img|iframe|a\s)", line, re.I):
+                      errors.append("Raw HTML tags are not allowed in `README.md` entries.")
+                  if not entry_re.match(line):
+                      errors.append(
+                          "Entry format must match:\n"
+                          "`- **[Extension Name](https://...)** - Concise one-sentence description.`"
+                      )
+                  urls.extend(re.findall(r"https://[^\s)\]]+", line))
+
+              if not urls:
+                  errors.append("No valid `https://` URLs found in the added entry.")
+
+              has_trusted = False
+              for u in set(urls):
+                  host = urllib.parse.urlparse(u).netloc.lower().split(":")[0]
+                  if host in banned_hosts:
+                      errors.append(f"URL shorteners are not allowed: `{u}`")
+                      continue
+                  if host in trusted_hosts or any(host.endswith("." + th) for th in trusted_hosts):
+                      has_trusted = True
+                  try:
+                      req = urllib.request.Request(
+                          u,
+                          headers={"User-Agent": "Mozilla/5.0 (compatible; SafariExt-Awesome-Bot/1.0)"},
+                          method="GET",
+                      )
+                      with urllib.request.urlopen(req, timeout=12) as resp:
+                          if resp.status >= 400:
+                              errors.append(f"URL returned HTTP {resp.status}: `{u}`")
+                  except urllib.error.HTTPError as e:
+                      if e.code not in (403, 429):
+                          errors.append(f"URL returned HTTP {e.code}: `{u}`")
+                  except Exception as e:
+                      errors.append(f"URL could not be reached (`{u}`): {e}")
+
+          def gh_comment(body):
+              subprocess.run(
+                  ["gh", "pr", "comment", pr_num, "-R", repo, "--body", body],
+                  check=False,
+              )
+
+          if errors:
+              bullet = "\n".join(f"- {e}" for e in errors)
+              gh_comment(
+                  f"Thanks for the submission, @{author}! Automated checks found a few issues to fix before merging:\n\n"
+                  f"{bullet}\n\n"
+                  f"Please update your PR and checks will re-run automatically."
+              )
+              sys.exit(1)
+
+          if has_trusted:
+              res = subprocess.run(
+                  ["gh", "pr", "merge", pr_num, "-R", repo, "--squash"],
+                  capture_output=True,
+                  text=True,
+              )
+              if res.returncode == 0:
+                  gh_comment(
+                      f"Merged automatically — welcome to **Awesome Safari Extensions**, @{author}!\n\n"
+                      f"Feel free to add this badge to your repository `README.md`:\n"
+                      f"```markdown\n"
+                      f"[![Featured on SafariExt.com](https://img.shields.io/badge/Featured%20on-SafariExt.com-0071e3?logo=safari)](https://github.com/crx8-com/awesome-safari-extensions)\n"
+                      f"```\n"
+                      f"Explore more Safari extensions on [SafariExt.com](https://safariext.com)."
+                  )
+              else:
+                  gh_comment(
+                      f"All automated checks passed, @{author}! Auto-merge could not complete right now (e.g. merge conflict), so a maintainer will review shortly."
+                  )
+          else:
+              subprocess.run(
+                  ["gh", "label", "create", "needs-review", "-R", repo, "--color", "fbca04", "--force"],
+                  check=False,
+              )
+              subprocess.run(
+                  ["gh", "pr", "edit", pr_num, "-R", repo, "--add-label", "needs-review"],
+                  check=False,
+              )
+              gh_comment(
+                  f"All format and link checks passed, @{author}! Because this submission links to a custom domain without an Apple App Store or GitHub/GitLab link, it has been marked `needs-review` for quick maintainer approval."
+              )
+          PYEOF
