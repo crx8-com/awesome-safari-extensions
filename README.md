@@ -35,6 +35,7 @@ Also using Chrome, Edge, or Firefox? Check out our sister lists:
 ## Video & Media
 
 - **[Accelerate for Safari](https://github.com/ritamarm/accelerate)** - Open-source HTML5 video playback speed controller with customizable keyboard shortcuts for macOS Safari. ([Source](https://github.com/ritamarm/accelerate))
+- **[Baking Soda](https://andadinosaur.com/launch-baking-soda)** - Replaces custom HTML5 video players across the web with Safari's native player for smoother playback and PiP.
 - **[PiPifier](https://github.com/arnoappenzeller/PiPifier)** - Free, open-source Safari extension that enables native macOS Picture-in-Picture mode for almost any HTML5 video. ([Source](https://github.com/arnoappenzeller/PiPifier))
 - **[Sink It for Reddit](https://gosinkit.com/)** - Cleans up Reddit on Safari (macOS & iOS), removes promoted clutter, and improves navigation.
 - **[SponsorBlock for Safari](https://sponsor.ajay.app/)** - Crowdsourced open-source extension to skip sponsor segments, intros, and reminders on YouTube. ([Source](https://github.com/ajayyy/SponsorBlock))

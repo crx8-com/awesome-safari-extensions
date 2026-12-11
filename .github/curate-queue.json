@@ -1,10 +1,5 @@
 [
   {
-    "category": "Video & Media",
-    "name": "Baking Soda",
-    "line": "- **[Baking Soda](https://andadinosaur.com/launch-baking-soda)** - Replaces custom HTML5 video players across the web with Safari's native player for smoother playback and PiP."
-  },
-  {
     "category": "Ad Blockers & Privacy",
     "name": "Ka-Block!",
     "line": "- **[Ka-Block!](https://github.com/dgraham/Ka-Block)** - Minimal, open-source content blocker for Safari on macOS and iOS with zero tracking. ([Source](https://github.com/dgraham/Ka-Block))"
