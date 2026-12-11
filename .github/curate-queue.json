@@ -1,0 +1,62 @@
+[
+  {
+    "category": "Video & Media",
+    "name": "Baking Soda",
+    "line": "- **[Baking Soda](https://andadinosaur.com/launch-baking-soda)** - Replaces custom HTML5 video players across the web with Safari's native player for smoother playback and PiP."
+  },
+  {
+    "category": "Ad Blockers & Privacy",
+    "name": "Ka-Block!",
+    "line": "- **[Ka-Block!](https://github.com/dgraham/Ka-Block)** - Minimal, open-source content blocker for Safari on macOS and iOS with zero tracking. ([Source](https://github.com/dgraham/Ka-Block))"
+  },
+  {
+    "category": "Productivity & Navigation",
+    "name": "Anybox",
+    "line": "- **[Anybox](https://anybox.app/)** - Native Apple bookmark manager and read-later app with a fast Safari extension for macOS and iOS."
+  },
+  {
+    "category": "Ad Blockers & Privacy",
+    "name": "Ghostery Tracker & Ad Blocker",
+    "line": "- **[Ghostery Tracker & Ad Blocker](https://github.com/ghostery/ghostery-extension)** - Open-source privacy extension that blocks trackers, ads, and cookie consent popups in Safari. ([Source](https://github.com/ghostery/ghostery-extension))"
+  },
+  {
+    "category": "Video & Media",
+    "name": "Turn Off the Lights",
+    "line": "- **[Turn Off the Lights](https://github.com/turnoffthelights/Turn-Off-the-Lights-Safari-extension)** - Open-source extension that dims the page around any HTML5 video for distraction-free viewing. ([Source](https://github.com/turnoffthelights/Turn-Off-the-Lights-Safari-extension))"
+  },
+  {
+    "category": "Password Managers & Security",
+    "name": "KeePassium",
+    "line": "- **[KeePassium](https://keepassium.com/)** - Open-source KeePass-compatible password manager for iOS and macOS with Safari AutoFill support."
+  },
+  {
+    "category": "Productivity & Navigation",
+    "name": "Tab Space",
+    "line": "- **[Tab Space](https://tabspace.app/)** - Native Safari tab session manager for macOS to save, restore, and organize tab groups."
+  },
+  {
+    "category": "Reading & Translation",
+    "name": "Polyglot",
+    "line": "- **[Polyglot](https://github.com/uetchy/Polyglot)** - Open-source Safari extension for instant inline word and phrase translation. ([Source](https://github.com/uetchy/Polyglot))"
+  },
+  {
+    "category": "Developer Tools & Userscripts",
+    "name": "Wappalyzer",
+    "line": "- **[Wappalyzer](https://www.wappalyzer.com/)** - Identifies web technologies, frameworks, CDNs, and analytics running on any website in Safari."
+  },
+  {
+    "category": "Productivity & Navigation",
+    "name": "Mela",
+    "line": "- **[Mela](https://mela.recipes/)** - Native recipe manager for Apple devices with a Safari extension to clip clean recipes without clutter."
+  },
+  {
+    "category": "Ad Blockers & Privacy",
+    "name": "Privacy Redirect",
+    "line": "- **[Privacy Redirect](https://github.com/SimonBrazell/privacy-redirect)** - Open-source extension that redirects social links to privacy-friendly alternative frontends. ([Source](https://github.com/SimonBrazell/privacy-redirect))"
+  },
+  {
+    "category": "Productivity & Navigation",
+    "name": "Vimlike",
+    "line": "- **[Vimlike](https://github.com/yusukeiwaki/vimlike-safari-extension)** - Open-source Vim keyboard navigation extension for Safari. ([Source](https://github.com/yusukeiwaki/vimlike-safari-extension))"
+  }
+]
