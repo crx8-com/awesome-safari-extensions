@@ -1,10 +1,5 @@
 [
   {
-    "category": "Ad Blockers & Privacy",
-    "name": "Ka-Block!",
-    "line": "- **[Ka-Block!](https://github.com/dgraham/Ka-Block)** - Minimal, open-source content blocker for Safari on macOS and iOS with zero tracking. ([Source](https://github.com/dgraham/Ka-Block))"
-  },
-  {
     "category": "Productivity & Navigation",
     "name": "Anybox",
     "line": "- **[Anybox](https://anybox.app/)** - Native Apple bookmark manager and read-later app with a fast Safari extension for macOS and iOS."
