@@ -48,6 +48,7 @@ Also using Chrome, Edge, or Firefox? Check out our sister lists:
 - **[Noir](https://getnoir.app/)** - Native dark mode extension designed for Safari on iOS, iPadOS, and macOS with automatic theme sync.
 - **[Obsidian Web Clipper](https://obsidian.md/clipper)** - Official open-source web clipper to highlight and save web pages as Markdown directly into Obsidian. ([Source](https://github.com/obsidianmd/obsidian-clipper))
 - **[Raindrop.io](https://raindrop.io/)** - Cross-platform bookmark manager and web clipper with a polished Safari extension.
+- **[Sidefill](https://apps.apple.com/app/id6830004679)** - iOS Safari Web Extension for the iPhone Duo's outer display that lays out phone-width pages across the full width and moves links and buttons clear of Safari's side controls, running entirely on-device with no analytics or network requests ($1.99 one-time purchase).
 - **[SingleFile](https://github.com/gildas-lormeau/SingleFile)** - Open-source extension that saves a complete web page into a single self-contained HTML file. ([Source](https://github.com/gildas-lormeau/SingleFile))
 - **[Vimari](https://github.com/tevelee/Vimari)** - Free, open-source Vim-style keyboard navigation extension built natively for Safari on macOS. ([Source](https://github.com/tevelee/Vimari))
 
