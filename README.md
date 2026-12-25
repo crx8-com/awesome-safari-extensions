@@ -65,6 +65,7 @@ Also using Chrome, Edge, or Firefox? Check out our sister lists:
 
 ## Reading & Translation
 
+- **[AutoWebtoon](https://apps.apple.com/app/id6838214464)** - Scrolls webtoons for you in Safari on iPhone, stopping on each panel and waiting longer when there is more text; paid after a free trial.
 - **[GoodLinks](https://goodlinks.app/)** - Native read-it-later app with a fast Safari extension for saving articles cleanly offline.
 - **[Immersive Translate](https://immersivetranslate.com/)** - Bilingual webpage, PDF, and video subtitle translator supporting macOS and iOS Safari.
 - **[Kagi Search for Safari](https://kagi.com/)** - Official extension to set Kagi as your default ad-free search engine in Safari.
