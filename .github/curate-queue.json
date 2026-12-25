@@ -1,10 +1,5 @@
 [
   {
-    "category": "Productivity & Navigation",
-    "name": "Anybox",
-    "line": "- **[Anybox](https://anybox.app/)** - Native Apple bookmark manager and read-later app with a fast Safari extension for macOS and iOS."
-  },
-  {
     "category": "Ad Blockers & Privacy",
     "name": "Ghostery Tracker & Ad Blocker",
     "line": "- **[Ghostery Tracker & Ad Blocker](https://github.com/ghostery/ghostery-extension)** - Open-source privacy extension that blocks trackers, ads, and cookie consent popups in Safari. ([Source](https://github.com/ghostery/ghostery-extension))"

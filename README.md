@@ -44,6 +44,7 @@ Also using Chrome, Edge, or Firefox? Check out our sister lists:
 
 ## Productivity & Navigation
 
+- **[Anybox](https://anybox.app/)** - Native Apple bookmark manager and read-later app with a fast Safari extension for macOS and iOS.
 - **[Dark Reader for Safari](https://darkreader.org/)** - Open-source dark mode for every website with per-site brightness, contrast, and sepia controls. ([Source](https://github.com/darkreader/darkreader))
 - **[Noir](https://getnoir.app/)** - Native dark mode extension designed for Safari on iOS, iPadOS, and macOS with automatic theme sync.
 - **[Obsidian Web Clipper](https://obsidian.md/clipper)** - Official open-source web clipper to highlight and save web pages as Markdown directly into Obsidian. ([Source](https://github.com/obsidianmd/obsidian-clipper))
