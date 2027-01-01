@@ -1,10 +1,5 @@
 [
   {
-    "category": "Ad Blockers & Privacy",
-    "name": "Ghostery Tracker & Ad Blocker",
-    "line": "- **[Ghostery Tracker & Ad Blocker](https://github.com/ghostery/ghostery-extension)** - Open-source privacy extension that blocks trackers, ads, and cookie consent popups in Safari. ([Source](https://github.com/ghostery/ghostery-extension))"
-  },
-  {
     "category": "Video & Media",
     "name": "Turn Off the Lights",
     "line": "- **[Turn Off the Lights](https://github.com/turnoffthelights/Turn-Off-the-Lights-Safari-extension)** - Open-source extension that dims the page around any HTML5 video for distraction-free viewing. ([Source](https://github.com/turnoffthelights/Turn-Off-the-Lights-Safari-extension))"

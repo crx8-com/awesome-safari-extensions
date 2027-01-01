@@ -28,6 +28,7 @@ Also using Chrome, Edge, or Firefox? Check out our sister lists:
 - **[1Blocker](https://1blocker.com/)** - Native, fast content blocker built specifically for Safari on macOS, iOS, and iPadOS with iCloud rule sync.
 - **[AdGuard for Safari](https://adguard.com/en/adguard-safari/overview.html)** - Free, open-source content blocker for Safari with customizable filter lists and privacy protection. ([Source](https://github.com/AdguardTeam/AdGuardForSafari))
 - **[Consent-O-Matic](https://consentomatic.au.dk/)** - Open-source extension that automatically answers GDPR cookie consent popups based on your preferences. ([Source](https://github.com/cavi-au/Consent-O-Matic))
+- **[Ghostery Tracker & Ad Blocker](https://github.com/ghostery/ghostery-extension)** - Open-source privacy extension that blocks trackers, ads, and cookie consent popups in Safari. ([Source](https://github.com/ghostery/ghostery-extension))
 - **[Hush Nag Blocker](https://oblador.github.io/hush/)** - Free, open-source, lightweight Safari content blocker that removes cookie banners and tracking nags. ([Source](https://github.com/oblador/hush))
 - **[Ka-Block!](https://github.com/dgraham/Ka-Block)** - Minimal, open-source content blocker for Safari on macOS and iOS with zero tracking. ([Source](https://github.com/dgraham/Ka-Block))
 - **[StopTheMadness](https://underpassapp.com/StopTheMadness/)** - Stops websites from disabling right-click, copy/paste, autocomplete, and other native browser behaviors on macOS and iOS.
